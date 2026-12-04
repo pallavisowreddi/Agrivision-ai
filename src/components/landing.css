@@ -1,0 +1,941 @@
+/* =========================================================
+   AGRIVISION AI — LANDING HERO
+   Background: homepage-bg.png
+   ========================================================= */
+
+.landing-hero {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: #031812;
+  color: #ffffff;
+}
+
+/* ---------------------------------------------------------
+   BACKGROUND
+   --------------------------------------------------------- */
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+
+  background-image: url("../assets/backgrounds/homepage-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  transform: scale(1.04);
+
+  animation:
+    backgroundFloat 12s ease-in-out infinite alternate;
+}
+
+/* Slow cinematic camera movement */
+@keyframes backgroundFloat {
+  0% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: scale(1.055) translate3d(-0.4%, -0.3%, 0);
+  }
+
+  100% {
+    transform: scale(1.04) translate3d(0.4%, 0.2%, 0);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   DARK OVERLAY
+   --------------------------------------------------------- */
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -5;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(1, 18, 13, 0.88) 0%,
+      rgba(1, 18, 13, 0.66) 32%,
+      rgba(1, 18, 13, 0.20) 68%,
+      rgba(1, 18, 13, 0.35) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 20, 14, 0.20),
+      rgba(0, 15, 10, 0.55)
+    );
+}
+
+
+/* ---------------------------------------------------------
+   DRONE MOTION EFFECT
+   --------------------------------------------------------- */
+
+/*
+   NOTE:
+   The drone itself is already inside homepage-bg.png.
+
+   Therefore this layer creates the visual motion around the
+   drone area without duplicating the drone image.
+*/
+
+.drone-motion {
+  position: absolute;
+
+  /*
+    Position approximately over the drone
+    in your supplied background.
+  */
+  top: 13%;
+  left: 63%;
+
+  width: 170px;
+  height: 100px;
+
+  z-index: 2;
+  pointer-events: none;
+
+  animation: droneMotion 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes droneMotion {
+  0% {
+    transform:
+      translate3d(0, 0, 0)
+      rotate(-0.8deg);
+  }
+
+  50% {
+    transform:
+      translate3d(0, -7px, 0)
+      rotate(0.8deg);
+  }
+
+  100% {
+    transform:
+      translate3d(0, 0, 0)
+      rotate(-0.8deg);
+  }
+}
+
+
+/* Drone glow */
+.drone-glow {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+
+  width: 100px;
+  height: 35px;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background: rgba(47, 255, 187, 0.35);
+
+  filter: blur(22px);
+
+  animation: droneGlow 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes droneGlow {
+  from {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+
+  to {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+}
+
+
+/* Small drone LED effect */
+.drone-light {
+  position: absolute;
+
+  width: 10px;
+  height: 10px;
+
+  left: 50%;
+  top: 40%;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background: #46ffc1;
+
+  box-shadow:
+    0 0 8px #46ffc1,
+    0 0 20px rgba(70, 255, 193, 0.9);
+
+  animation: droneLED 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes droneLED {
+  from {
+    opacity: 0.5;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   SCANNING BEAM
+   --------------------------------------------------------- */
+
+.drone-scan-beam {
+  position: absolute;
+
+  top: 20%;
+  left: 62%;
+
+  width: 180px;
+  height: 420px;
+
+  z-index: 1;
+
+  pointer-events: none;
+
+  clip-path: polygon(
+    43% 0%,
+    57% 0%,
+    100% 100%,
+    0% 100%
+  );
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(47, 255, 190, 0.30),
+      rgba(47, 255, 190, 0.02)
+    );
+
+  opacity: 0.45;
+
+  animation: scanBeam 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes scanBeam {
+  from {
+    opacity: 0.25;
+    transform: scaleY(0.94);
+  }
+
+  to {
+    opacity: 0.60;
+    transform: scaleY(1.02);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   CROP WIND EFFECT
+   --------------------------------------------------------- */
+
+/*
+   Since crops are baked into the background, we don't move
+   individual crop plants. Instead, this creates subtle
+   moving light/wind streaks across the crop area.
+*/
+
+.crop-wind {
+  position: absolute;
+
+  left: 30%;
+  bottom: 5%;
+
+  width: 65%;
+  height: 45%;
+
+  z-index: 1;
+
+  pointer-events: none;
+
+  background:
+    repeating-linear-gradient(
+      105deg,
+      transparent 0px,
+      transparent 28px,
+      rgba(125, 255, 202, 0.045) 32px,
+      transparent 38px,
+      transparent 75px
+    );
+
+  mix-blend-mode: screen;
+
+  opacity: 0.55;
+
+  animation: cropWind 1.8s linear infinite;
+}
+
+@keyframes cropWind {
+  0% {
+    transform: translateX(-35px) skewX(-2deg);
+  }
+
+  50% {
+    transform: translateX(10px) skewX(2deg);
+  }
+
+  100% {
+    transform: translateX(35px) skewX(-2deg);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   PARTICLES
+   --------------------------------------------------------- */
+
+.hero-particles {
+  position: absolute;
+  inset: 0;
+
+  z-index: 2;
+
+  pointer-events: none;
+}
+
+.hero-particles span {
+  position: absolute;
+
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+
+  background: #57ffc6;
+
+  box-shadow:
+    0 0 8px rgba(87, 255, 198, 0.9);
+
+  opacity: 0;
+
+  animation: particleFloat 4s ease-in-out infinite;
+}
+
+.hero-particles span:nth-child(1) {
+  left: 48%;
+  top: 40%;
+  animation-delay: 0s;
+}
+
+.hero-particles span:nth-child(2) {
+  left: 62%;
+  top: 55%;
+  animation-delay: 0.8s;
+}
+
+.hero-particles span:nth-child(3) {
+  left: 72%;
+  top: 35%;
+  animation-delay: 1.4s;
+}
+
+.hero-particles span:nth-child(4) {
+  left: 80%;
+  top: 62%;
+  animation-delay: 2s;
+}
+
+.hero-particles span:nth-child(5) {
+  left: 55%;
+  top: 72%;
+  animation-delay: 2.5s;
+}
+
+.hero-particles span:nth-child(6) {
+  left: 88%;
+  top: 42%;
+  animation-delay: 3s;
+}
+
+@keyframes particleFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.6);
+  }
+
+  30% {
+    opacity: 0.8;
+  }
+
+  70% {
+    opacity: 0.4;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-45px) scale(1.1);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   HERO CONTENT
+   --------------------------------------------------------- */
+
+.hero-content {
+  position: relative;
+
+  z-index: 5;
+
+  width: min(700px, 52%);
+
+  padding-top: 13vh;
+  margin-left: 6vw;
+}
+
+
+/* Badge */
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 18px;
+
+  border: 1px solid rgba(62, 255, 191, 0.35);
+
+  border-radius: 999px;
+
+  background: rgba(4, 50, 37, 0.55);
+
+  backdrop-filter: blur(12px);
+
+  color: #d9fff1;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  box-shadow:
+    0 0 25px rgba(43, 255, 180, 0.08);
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+
+  background: #4dffbd;
+
+  box-shadow:
+    0 0 10px rgba(77, 255, 189, 0.9);
+
+  animation: statusPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+
+/* Heading */
+
+.hero-content h1 {
+  margin: 30px 0 20px;
+
+  font-size: clamp(58px, 6.2vw, 100px);
+
+  line-height: 0.92;
+
+  letter-spacing: -4px;
+
+  font-weight: 900;
+
+  color: #ffffff;
+
+  text-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.35);
+
+  animation: titleReveal 1s ease-out both;
+}
+
+.hero-content h1 span {
+  display: block;
+
+  color: #39eeb1;
+
+  text-shadow:
+    0 0 30px rgba(57, 238, 177, 0.25);
+}
+
+@keyframes titleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* Description */
+
+.hero-description {
+  max-width: 620px;
+
+  margin-bottom: 30px;
+
+  color: rgba(235, 255, 248, 0.88);
+
+  font-size: 19px;
+
+  line-height: 1.55;
+
+  text-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+
+/* ---------------------------------------------------------
+   BUTTONS
+   --------------------------------------------------------- */
+
+.hero-actions {
+  display: flex;
+  gap: 15px;
+
+  flex-wrap: wrap;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  min-height: 55px;
+
+  padding: 0 24px;
+
+  border-radius: 14px;
+
+  text-decoration: none;
+
+  font-weight: 700;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.hero-btn:hover {
+  transform: translateY(-4px);
+}
+
+.hero-btn-primary {
+  color: #00251a;
+
+  background: #35e6aa;
+
+  box-shadow:
+    0 10px 35px rgba(53, 230, 170, 0.28);
+}
+
+.hero-btn-primary:hover {
+  box-shadow:
+    0 15px 45px rgba(53, 230, 170, 0.45);
+}
+
+.hero-btn-secondary {
+  color: #ffffff;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  background: rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(12px);
+}
+
+.hero-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.arrow {
+  transition: transform 0.25s ease;
+}
+
+.hero-btn:hover .arrow {
+  transform: translateX(5px);
+}
+
+
+/* ---------------------------------------------------------
+   FEATURE CARDS
+   --------------------------------------------------------- */
+
+.hero-features {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+
+  margin-top: 35px;
+}
+
+.feature-card {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.13);
+
+  border-radius: 14px;
+
+  background:
+    rgba(5, 35, 27, 0.45);
+
+  backdrop-filter: blur(12px);
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+
+  background:
+    rgba(16, 67, 51, 0.65);
+}
+
+.feature-icon {
+  font-size: 23px;
+}
+
+.feature-card strong {
+  display: block;
+
+  font-size: 13px;
+}
+
+.feature-card small {
+  display: block;
+
+  margin-top: 3px;
+
+  color: rgba(255, 255, 255, 0.58);
+
+  font-size: 10px;
+}
+
+
+/* ---------------------------------------------------------
+   LIVE SCAN CARD
+   --------------------------------------------------------- */
+
+.scan-card {
+  position: absolute;
+
+  z-index: 6;
+
+  right: 6vw;
+  top: 42%;
+
+  width: 320px;
+
+  padding: 22px;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.18);
+
+  border-radius: 24px;
+
+  background:
+    rgba(45, 65, 53, 0.42);
+
+  backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.3),
+    inset 0 1px rgba(255, 255, 255, 0.12);
+
+  animation:
+    scanCardFloat 4s ease-in-out infinite;
+}
+
+@keyframes scanCardFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.scan-header {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  margin-bottom: 14px;
+}
+
+.scan-percent {
+  margin-left: auto;
+
+  color: #66ffc8;
+
+  font-weight: 700;
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.progress-bar {
+  width: 84%;
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: #51edba;
+
+  box-shadow:
+    0 0 15px rgba(81, 237, 186, 0.7);
+
+  animation: progressPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes progressPulse {
+  from {
+    width: 78%;
+  }
+
+  to {
+    width: 88%;
+  }
+}
+
+.scan-list {
+  margin-top: 20px;
+
+  display: grid;
+
+  gap: 10px;
+
+  color: rgba(255, 255, 255, 0.85);
+
+  font-size: 14px;
+}
+
+.scan-stats {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 10px;
+
+  margin-top: 20px;
+}
+
+.scan-stats > div {
+  padding: 14px;
+
+  border-radius: 14px;
+
+  background:
+    rgba(57, 238, 177, 0.12);
+
+  text-align: center;
+}
+
+.scan-stats strong {
+  display: block;
+
+  color: #54efba;
+
+  font-size: 22px;
+}
+
+.scan-stats span {
+  display: block;
+
+  margin-top: 3px;
+
+  color: rgba(255, 255, 255, 0.65);
+
+  font-size: 11px;
+}
+
+
+/* ---------------------------------------------------------
+   RESPONSIVE
+   --------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+
+  .hero-content {
+    width: 60%;
+  }
+
+  .scan-card {
+    right: 3vw;
+    width: 280px;
+  }
+
+  .drone-motion {
+    left: 61%;
+  }
+}
+
+
+@media (max-width: 850px) {
+
+  .landing-hero {
+    min-height: 900px;
+  }
+
+  .hero-content {
+    width: 90%;
+    margin-left: 5%;
+
+    padding-top: 110px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(52px, 12vw, 78px);
+  }
+
+  .hero-description {
+    font-size: 17px;
+  }
+
+  .scan-card {
+    top: auto;
+    bottom: 35px;
+
+    right: 5%;
+
+    width: 90%;
+  }
+
+  .hero-features {
+    display: none;
+  }
+
+  .drone-motion {
+    left: 58%;
+    top: 17%;
+
+    transform: scale(0.8);
+  }
+
+  .drone-scan-beam {
+    left: 55%;
+    top: 22%;
+
+    transform: scale(0.75);
+    transform-origin: top center;
+  }
+}
+
+
+@media (max-width: 600px) {
+
+  .hero-content {
+    padding-top: 95px;
+  }
+
+  .hero-content h1 {
+    letter-spacing: -2px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-btn {
+    width: 100%;
+  }
+
+  .scan-card {
+    padding: 17px;
+  }
+
+  .drone-motion {
+    left: 53%;
+    top: 18%;
+
+    transform: scale(0.6);
+  }
+
+  .drone-scan-beam {
+    left: 48%;
+    top: 23%;
+
+    transform: scale(0.55);
+  }
+
+  .crop-wind {
+    left: 10%;
+    width: 90%;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   REDUCED MOTION
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+
+    scroll-behavior: auto !important;
+
+    transition-duration: 0.001ms !important;
+  }
+}

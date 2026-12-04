@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriVision AI — Living AI Assistant</title>
+
+<style>
+/* =========================================================
+   AGRIVISION AI — LIVING AI ASSISTANT
+   ---------------------------------------------------------
+   Put these files beside this HTML:
+   1. ai-assistant-bg.png  -> your supplied background
+   2. robo.png             -> transparent PNG/SVG of the robot
+   ========================================================= */
+
+:root{
+  --green:#43e5a5;
+  --green-2:#20c98a;
+  --glass:rgba(8,45,38,.48);
+  --glass-border:rgba(105,240,190,.42);
+  --text:#f5fff9;
+  --muted:rgba(245,255,249,.72);
+}
+
+*{box-sizing:border-box}
+
+html,body{
+  width:100%;
+  height:100%;
+  margin:0;
+}
+
+body{
+  overflow:hidden;
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:#071f1b;
+  color:var(--text);
+}
+
+.assistant-page{
+  position:relative;
+  width:100%;
+  min-height:100vh;
+  overflow:hidden;
+  isolation:isolate;
+}
+
+/* ---------- STATIC BACKGROUND ---------- */
+.background{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background:
+    linear-gradient(90deg,rgba(0,25,22,.28),rgba(0,0,0,.02) 55%,rgba(0,20,15,.12)),
+    url("ai-assistant-bg.png") center/cover no-repeat;
+  transform:scale(1.015);
+}
+
+/* Very subtle cinematic light movement */
+.background::after{
+  content:"";
+  position:absolute;
+  inset:-15%;
+  background:radial-gradient(
+    circle at 72% 24%,
+    rgba(255,240,180,.13),
+    transparent 24%
+  );
+  animation:sunGlow 7s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+
+@keyframes sunGlow{
+  from{opacity:.45;transform:scale(.96)}
+  to{opacity:1;transform:scale(1.04)}
+}
+
+/* ---------- ATMOSPHERIC PARTICLES ---------- */
+.particles{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.particle{
+  position:absolute;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:rgba(145,255,215,.55);
+  box-shadow:0 0 14px rgba(80,255,190,.6);
+  animation:particleFloat linear infinite;
+}
+
+.p1{left:10%;bottom:-10px;animation-duration:8s;animation-delay:-2s}
+.p2{left:29%;bottom:-10px;animation-duration:11s;animation-delay:-5s}
+.p3{left:54%;bottom:-10px;animation-duration:9s;animation-delay:-3s}
+.p4{left:74%;bottom:-10px;animation-duration:13s;animation-delay:-7s}
+.p5{left:88%;bottom:-10px;animation-duration:10s;animation-delay:-4s}
+
+@keyframes particleFloat{
+  0%{transform:translate3d(0,20px,0);opacity:0}
+  15%{opacity:.7}
+  50%{transform:translate3d(25px,-45vh,0);opacity:.5}
+  100%{transform:translate3d(-15px,-105vh,0);opacity:0}
+}
+
+/* ---------- AI ROBOT ---------- */
+/*
+  IMPORTANT:
+  robo.png must be a transparent cutout of the robot only.
+  Do NOT use a rectangular JPG.
+*/
+.robot-wrap{
+  position:absolute;
+  z-index:8;
+  right:27%;
+  bottom:2.5%;
+  width:min(25vw,390px);
+  min-width:230px;
+  pointer-events:none;
+  transform-origin:center bottom;
+  animation:robotBreathing 4.5s ease-in-out infinite;
+}
+
+.robot{
+  position:relative;
+  width:100%;
+  animation:robotFloat 3.8s ease-in-out infinite;
+  filter:drop-shadow(0 18px 25px rgba(0,0,0,.32));
+}
+
+/* Small shadow under robot */
+.robot-shadow{
+  position:absolute;
+  z-index:-1;
+  left:15%;
+  right:15%;
+  bottom:-4%;
+  height:18px;
+  border-radius:50%;
+  background:rgba(0,0,0,.35);
+  filter:blur(10px);
+  animation:shadowPulse 3.8s ease-in-out infinite;
+}
+
+.robot img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+/* Floating / breathing */
+@keyframes robotBreathing{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.012)}
+}
+
+@keyframes robotFloat{
+  0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
+  25%{transform:translate3d(-3px,-7px,0) rotate(-.4deg)}
+  50%{transform:translate3d(2px,-11px,0) rotate(.35deg)}
+  75%{transform:translate3d(4px,-5px,0) rotate(.2deg)}
+}
+
+@keyframes shadowPulse{
+  0%,100%{transform:scaleX(1);opacity:.32}
+  50%{transform:scaleX(.82);opacity:.22}
+}
+
+/* ---------- ROBOT "THINKING" GLOW ---------- */
+.robot-wrap::after{
+  content:"";
+  position:absolute;
+  inset:18% 14% 27%;
+  border-radius:45%;
+  background:radial-gradient(
+    ellipse,
+    rgba(54,255,184,.08),
+    transparent 65%
+  );
+  animation:robotAura 2.8s ease-in-out infinite;
+  pointer-events:none;
+}
+
+@keyframes robotAura{
+  0%,100%{opacity:.25;transform:scale(.94)}
+  50%{opacity:.8;transform:scale(1.05)}
+}
+
+/* ---------- SPEECH BUBBLE ---------- */
+.speech{
+  position:absolute;
+  z-index:9;
+  right:21%;
+  bottom:34%;
+  width:min(270px,22vw);
+  min-width:220px;
+  padding:20px 24px;
+  border:1px solid rgba(90,255,205,.65);
+  border-radius:24px;
+  background:linear-gradient(
+    135deg,
+    rgba(24,116,91,.78),
+    rgba(5,55,48,.64)
+  );
+  backdrop-filter:blur(12px);
+  box-shadow:
+    0 15px 45px rgba(0,0,0,.2),
+    inset 0 0 25px rgba(95,255,210,.08);
+  animation:speechFloat 3.2s ease-in-out infinite;
+}
+
+.speech::after{
+  content:"";
+  position:absolute;
+  left:58px;
+  bottom:-17px;
+  width:30px;
+  height:30px;
+  background:rgba(14,91,72,.82);
+  border-right:1px solid rgba(90,255,205,.55);
+  border-bottom:1px solid rgba(90,255,205,.55);
+  transform:rotate(45deg);
+}
+
+.speech-text{
+  font-size:20px;
+  line-height:1.2;
+  font-weight:700;
+  letter-spacing:-.02em;
+}
+
+@keyframes speechFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+
+/* ---------- TYPING INDICATOR ---------- */
+.typing{
+  display:flex;
+  gap:5px;
+  align-items:center;
+  margin-top:10px;
+  opacity:.85;
+}
+
+.typing span{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--green);
+  animation:typing 1.2s infinite ease-in-out;
+}
+
+.typing span:nth-child(2){animation-delay:.15s}
+.typing span:nth-child(3){animation-delay:.3s}
+
+@keyframes typing{
+  0%,60%,100%{transform:translateY(0);opacity:.35}
+  30%{transform:translateY(-5px);opacity:1}
+}
+
+/* ---------- CHAT INPUT ---------- */
+.chat-box{
+  position:absolute;
+  z-index:10;
+  left:4%;
+  bottom:13%;
+  width:min(600px,38vw);
+  min-width:400px;
+  height:70px;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:8px 10px 8px 20px;
+  border:1px solid rgba(102,245,202,.55);
+  border-radius:20px;
+  background:rgba(11,64,53,.62);
+  backdrop-filter:blur(16px);
+  box-shadow:
+    0 15px 50px rgba(0,0,0,.22),
+    inset 0 0 25px rgba(80,255,195,.05);
+  animation:chatGlow 4s ease-in-out infinite;
+}
+
+.chat-box:focus-within{
+  border-color:rgba(89,255,198,.9);
+  box-shadow:
+    0 0 0 3px rgba(66,231,165,.1),
+    0 15px 55px rgba(0,0,0,.25);
+}
+
+@keyframes chatGlow{
+  0%,100%{box-shadow:0 15px 50px rgba(0,0,0,.22)}
+  50%{box-shadow:0 15px 50px rgba(0,0,0,.22),0 0 30px rgba(50,235,165,.08)}
+}
+
+.chat-icon{
+  font-size:27px;
+  opacity:.9;
+}
+
+.chat-input{
+  flex:1;
+  border:0;
+  outline:0;
+  color:white;
+  background:transparent;
+  font-size:17px;
+}
+
+.chat-input::placeholder{
+  color:rgba(255,255,255,.68);
+}
+
+.send-btn{
+  width:54px;
+  height:54px;
+  border:0;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  background:linear-gradient(145deg,#63efb4,#2dd493);
+  color:#07372a;
+  font-size:23px;
+  box-shadow:0 8px 25px rgba(48,230,158,.28);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+
+.send-btn:hover{
+  transform:scale(1.07) rotate(-5deg);
+  box-shadow:0 10px 30px rgba(48,230,158,.4);
+}
+
+.send-btn:active{
+  transform:scale(.94);
+}
+
+/* ---------- LIVE STATUS ---------- */
+.live-status{
+  position:absolute;
+  z-index:11;
+  right:5%;
+  top:7%;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 13px;
+  border-radius:999px;
+  background:rgba(0,35,29,.42);
+  border:1px solid rgba(104,240,190,.25);
+  backdrop-filter:blur(8px);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.08em;
+}
+
+.live-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#50edaa;
+  box-shadow:0 0 0 0 rgba(80,237,170,.65);
+  animation:livePulse 1.8s infinite;
+}
+
+@keyframes livePulse{
+  0%{box-shadow:0 0 0 0 rgba(80,237,170,.65)}
+  70%{box-shadow:0 0 0 9px rgba(80,237,170,0)}
+  100%{box-shadow:0 0 0 0 rgba(80,237,170,0)}
+}
+
+/* ---------- ROBOT SPEAKING STATE ----------
+   Add class "speaking" with JavaScript while AI is answering.
+*/
+.robot-wrap.speaking{
+  animation:robotSpeaking .8s ease-in-out infinite alternate;
+}
+
+.robot-wrap.speaking .speech{
+  animation:speechSpeaking .55s ease-in-out infinite alternate;
+}
+
+@keyframes robotSpeaking{
+  from{transform:scale(1)}
+  to{transform:scale(1.018)}
+}
+
+@keyframes speechSpeaking{
+  from{transform:translateY(0) scale(1)}
+  to{transform:translateY(-3px) scale(1.015)}
+}
+
+/* ---------- ACCESSIBILITY ---------- */
+@media(prefers-reduced-motion:reduce){
+  *,
+  *::before,
+  *::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    scroll-behavior:auto !important;
+  }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1100px){
+  .robot-wrap{
+    right:19%;
+    width:300px;
+  }
+
+  .speech{
+    right:10%;
+    bottom:38%;
+  }
+
+  .chat-box{
+    width:50vw;
+    min-width:350px;
+  }
+}
+
+@media(max-width:750px){
+  body{overflow:auto}
+
+  .assistant-page{
+    min-height:100vh;
+    height:100vh;
+  }
+
+  .background{
+    background-position:center;
+  }
+
+  .robot-wrap{
+    right:4%;
+    bottom:8%;
+    width:235px;
+  }
+
+  .speech{
+    right:5%;
+    bottom:37%;
+    min-width:180px;
+    width:210px;
+    padding:14px 17px;
+  }
+
+  .speech-text{font-size:16px}
+
+  .chat-box{
+    left:5%;
+    right:5%;
+    bottom:3%;
+    width:auto;
+    min-width:0;
+    height:62px;
+  }
+
+  .chat-input{font-size:14px}
+
+  .live-status{
+    top:3%;
+    right:4%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="assistant-page">
+
+  <div class="background"></div>
+
+  <div class="particles">
+    <span class="particle p1"></span>
+    <span class="particle p2"></span>
+    <span class="particle p3"></span>
+    <span class="particle p4"></span>
+    <span class="particle p5"></span>
+  </div>
+
+  <div class="live-status">
+    <span class="live-dot"></span>
+    AI ASSISTANT ONLINE
+  </div>
+
+  <!-- =====================================================
+       ROBOT LAYER
+       Replace robo.png with a transparent robot image.
+       ===================================================== -->
+  <div class="robot-wrap" id="robot">
+    <div class="robot-shadow"></div>
+    <div class="robot">
+      <img src="robo.png" alt="AgriVision AI assistant robot">
+    </div>
+  </div>
+
+  <!-- AI speech bubble -->
+  <div class="speech" id="speech">
+    <div class="speech-text" id="speechText">
+      How can I<br>help you today?
+    </div>
+
+    <div class="typing" id="typing" hidden>
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- Interactive chat -->
+  <form class="chat-box" id="chatForm">
+    <div class="chat-icon">▢</div>
+
+    <input
+      id="chatInput"
+      class="chat-input"
+      type="text"
+      autocomplete="off"
+      placeholder="Ask anything about your field..."
+    >
+
+    <button class="send-btn" type="submit" aria-label="Send">
+      ➤
+    </button>
+  </form>
+
+</div>
+
+<script>
+/*
+===========================================================
+DEMO CHATBOT ANIMATION
+-----------------------------------------------------------
+This only demonstrates the visual animation.
+
+In your real AgriVision AI project:
+- connect submitChat() to your FastAPI endpoint
+- while waiting for the response -> .speaking
+- when response arrives -> update speechText
+===========================================================
+*/
+
+const robot = document.getElementById("robot");
+const speechText = document.getElementById("speechText");
+const typing = document.getElementById("typing");
+const chatForm = document.getElementById("chatForm");
+const chatInput = document.getElementById("chatInput");
+
+const demoReplies = [
+  "Your field health looks good. I found a few areas that need attention.",
+  "I detected a possible crop stress zone. Would you like me to explain it?",
+  "Your predicted yield is 4.2 t/ha based on the current field indicators.",
+  "I recommend checking the yellow health zones first.",
+  "I can explain the disease prediction, field health, or yield result."
+];
+
+let replyIndex = 0;
+
+function speakAnimation(){
+  robot.classList.add("speaking");
+  typing.hidden = false;
+  speechText.style.opacity = "0";
+}
+
+function stopSpeaking(){
+  robot.classList.remove("speaking");
+  typing.hidden = true;
+  speechText.style.opacity = "1";
+}
+
+function showReply(text){
+  speechText.innerHTML = text;
+  stopSpeaking();
+}
+
+/* Demo interaction */
+chatForm.addEventListener("submit", (event)=>{
+  event.preventDefault();
+
+  const question = chatInput.value.trim();
+  if(!question) return;
+
+  speakAnimation();
+
+  setTimeout(()=>{
+    showReply(demoReplies[replyIndex % demoReplies.length]);
+    replyIndex++;
+    chatInput.value = "";
+  }, 1400);
+});
+
+/* Idle AI greeting rotation */
+const idleMessages = [
+  "How can I<br>help you today?",
+  "Ask me about<br>your field.",
+  "Want to know<br>your crop health?",
+  "I can explain<br>your AI analysis."
+];
+
+let idleIndex = 0;
+
+setInterval(()=>{
+  if(document.activeElement !== chatInput){
+    idleIndex = (idleIndex + 1) % idleMessages.length;
+    speechText.innerHTML = idleMessages[idleIndex];
+  }
+}, 5000);
+</script>
+
+</body>
+</html>

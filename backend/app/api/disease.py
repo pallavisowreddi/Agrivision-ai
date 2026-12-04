@@ -10,7 +10,7 @@ from app.ml.common.model_loader import model_registry
 
 router = APIRouter()
 
-UPLOADS_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "uploads"))
+UPLOADS_ROOT = "/tmp/uploads" if os.getenv("VERCEL") else os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "uploads"))
 LEAVES_DIR = os.path.join(UPLOADS_ROOT, "leaves")
 os.makedirs(LEAVES_DIR, exist_ok=True)
 

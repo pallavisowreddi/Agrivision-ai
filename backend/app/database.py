@@ -4,7 +4,10 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 
-default_database_path = Path(__file__).resolve().parents[2] / "agrivision.db"
+if os.getenv("VERCEL"):
+    default_database_path = Path("/tmp/agrivision.db")
+else:
+    default_database_path = Path(__file__).resolve().parents[2] / "agrivision.db"
 SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{default_database_path.as_posix()}")
 
 engine = create_engine(

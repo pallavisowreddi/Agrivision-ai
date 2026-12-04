@@ -134,7 +134,7 @@ async def field_telemetry_ws(websocket: WebSocket, field_id: str):
         pass
 
 # Mount storage directory for uploaded images and masks
-uploads_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "uploads"))
+uploads_path = "/tmp/uploads" if os.getenv("VERCEL") else os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "uploads"))
 os.makedirs(os.path.join(uploads_path, "fields"), exist_ok=True)
 os.makedirs(os.path.join(uploads_path, "leaves"), exist_ok=True)
 os.makedirs(os.path.join(uploads_path, "masks"), exist_ok=True)

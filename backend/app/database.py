@@ -8,18 +8,27 @@ if os.getenv("VERCEL"):
     default_database_path = Path("/tmp/agrivision.db")
 else:
     default_database_path = Path(__file__).resolve().parents[2] / "agrivision.db"
-SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{default_database_path.as_posix()}")
 
-engine = create_engine(
-    SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False}
-)
+SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{default_database_path.as_posix()}")
+if SQLALCHEMY_DATABASE_URL.startswith("postgres://"):
+    SQLALCHEMY_DATABASE_URL = SQLALCHEMY_DATABASE_URL.replace("postgres://", "postgresql://", 1)
+
+is_sqlite = SQLALCHEMY_DATABASE_URL.startswith("sqlite")
+engine_kwargs = {"pool_pre_ping": True}
+if is_sqlite:
+    engine_kwargs["connect_args"] = {"check_same_thread": False}
+
+engine = create_engine(SQLALCHEMY_DATABASE_URL, **engine_kwargs)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 Base = declarative_base()
 
 def init_db():
     Base.metadata.create_all(bind=engine)
-    
+
+    if not is_sqlite:
+        return
+
     # Safe SQLite column migration for new fields
     with engine.connect() as conn:
         def add_column_if_missing(table: str, column: str, col_type: str):

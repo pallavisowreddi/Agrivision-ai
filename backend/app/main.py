@@ -41,7 +41,7 @@ def seed_default_admin():
                 email="admin@agrivision.ai",
                 full_name="Farm Administrator",
                 role="Farm Manager",
-                hashed_password=hash_password("admin123")
+                hashed_password=hash_password(os.getenv("ADMIN_DEFAULT_PASSWORD", "admin123"))
             )
             db.add(admin_user)
             db.commit()

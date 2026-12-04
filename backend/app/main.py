@@ -7,7 +7,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, JSONResponse
 
 from app.database import init_db, SessionLocal
-from app.models.db_models import User
+from app.models.db_models import User, FieldModel
 from app.api.auth import hash_password
 from app.ml.common.model_loader import model_registry
 from app.api import auth, fields, field_analysis, disease, yield_prediction, health_map, assistant, reports, location
@@ -50,11 +50,26 @@ def seed_default_admin():
     finally:
         db.close()
 
+def seed_demo_fields_if_empty():
+    db = SessionLocal()
+    try:
+        if db.query(FieldModel).count() == 0:
+            from scripts.seed_database import seed
+            seed()
+    except Exception as e:
+        print(f"Field seed note: {e}")
+    finally:
+        db.close()
+
 @app.on_event("startup")
 def startup():
     init_db()
     seed_default_admin()
+    seed_demo_fields_if_empty()
     model_registry.load_models()
+
+if os.getenv("VERCEL"):
+    startup()
 
 # CORS Middleware
 allowed_origins = [

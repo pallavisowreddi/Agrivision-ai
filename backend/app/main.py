@@ -108,6 +108,10 @@ async def unhandled_exception_handler(request, exc: Exception):
     )
     return JSONResponse(status_code=500, content=payload)
 
+@app.get("/api/health")
+def health_check():
+    return {"status": "ok", "service": "AgriVision AI"}
+
 # Include API Routers
 app.include_router(auth.router, prefix="/api/auth", tags=["Authentication"])
 app.include_router(fields.router, prefix="/api/fields", tags=["Fields"])

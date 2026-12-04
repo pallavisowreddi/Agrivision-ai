@@ -9,7 +9,8 @@ if os.getenv("VERCEL"):
 else:
     default_database_path = Path(__file__).resolve().parents[2] / "agrivision.db"
 
-SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{default_database_path.as_posix()}")
+raw_db_url = os.getenv("DATABASE_URL", "").strip()
+SQLALCHEMY_DATABASE_URL = raw_db_url if raw_db_url else f"sqlite:///{default_database_path.as_posix()}"
 if SQLALCHEMY_DATABASE_URL.startswith("postgres://"):
     SQLALCHEMY_DATABASE_URL = SQLALCHEMY_DATABASE_URL.replace("postgres://", "postgresql://", 1)
 

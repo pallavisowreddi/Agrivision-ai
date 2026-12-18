@@ -1,9 +1,12 @@
 # AgriVision AI — AI-Based Smart Crop Disease Detection & Yield Prediction Using Drone Images
 
 [![Academic B.Tech Project](https://img.shields.io/badge/Project-Academic%20B.Tech%20Deep%20Learning-emerald)](https://github.com/SHI-Labs/Agriculture-Vision)
+[![Live App](https://img.shields.io/badge/Live%20App-agrivision--ai--wine.vercel.app-00C7B7)](https://agrivision-ai-wine.vercel.app/)
 [![React 18](https://img.shields.io/badge/Frontend-React%2018%20%2B%20Vite%20%2B%20TypeScript-blue)](https://vitejs.dev/)
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI%20%2B%20Python%203.14-009688)](https://fastapi.tiangolo.com/)
 [![Agriculture-Vision](https://img.shields.io/badge/Dataset-Agriculture--Vision%202019-green)](https://github.com/SHI-Labs/Agriculture-Vision)
+
+**Live Application:** https://agrivision-ai-wine.vercel.app/
 
 ---
 
